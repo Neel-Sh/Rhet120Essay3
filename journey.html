@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Journey | Language, Dyslexia & Technology</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        'surface': '#FAFAF9',
+                        'surface-alt': '#F5F5F4',
+                        'text-primary': '#1a1a1a',
+                        'text-secondary': '#525252',
+                        'text-muted': '#a3a3a3',
+                        'accent': '#CF725C',
+                        'accent-light': '#E8A090',
+                        'border': 'rgba(0, 0, 0, 0.06)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-inter bg-surface text-text-primary min-h-screen page-transition">
+    <!-- Reading Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-50">
+        <div class="max-w-5xl mx-auto px-6 py-4">
+            <div class="nav-glass rounded-full px-6 py-3 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <a href="index.html" class="text-text-primary font-semibold text-lg tracking-tight hover:text-accent transition-colors">Neel Sharma</a>
+                    <div class="hidden md:flex items-center gap-8">
+                        <a href="index.html" class="nav-link text-text-secondary hover:text-text-primary text-sm font-medium">Home</a>
+                        <a href="journey.html" class="nav-link nav-active text-sm font-medium">Journey</a>
+                        <a href="projects.html" class="nav-link text-text-secondary hover:text-text-primary text-sm font-medium">Projects</a>
+                        <a href="readings.html" class="nav-link text-text-secondary hover:text-text-primary text-sm font-medium">Readings</a>
+                    </div>
+                    <button class="md:hidden p-2 hover:bg-surface-alt rounded-lg transition-colors" id="mobileMenuBtn">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="nav-links md:hidden" id="mobileMenu">
+        <button class="absolute top-6 right-6 p-2" id="closeMenuBtn">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+        </button>
+        <a href="index.html" class="text-text-secondary hover:text-text-primary">Home</a>
+        <a href="journey.html" class="text-text-primary font-semibold">Journey</a>
+        <a href="projects.html" class="text-text-secondary hover:text-text-primary">Projects</a>
+        <a href="readings.html" class="text-text-secondary hover:text-text-primary">Readings</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="pt-32 px-6 pb-24">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid lg:grid-cols-[200px_1fr] gap-12">
+                <!-- Table of Contents (Desktop) -->
+                <aside class="hidden lg:block">
+                    <div class="toc">
+                        <h3 class="text-xs font-semibold text-text-muted uppercase tracking-wider mb-4">Contents</h3>
+                        <nav class="space-y-1">
+                            <a href="#section-1" class="toc-link" data-section="section-1">Early School & Dyslexia</a>
+                            <a href="#section-2" class="toc-link" data-section="section-2">Discovering Technology</a>
+                            <a href="#section-3" class="toc-link" data-section="section-3">Building Startups</a>
+                            <a href="#section-4" class="toc-link" data-section="section-4">Rethinking Language</a>
+                            <a href="#section-5" class="toc-link" data-section="section-5">Finding My Voice</a>
+                        </nav>
+                        
+                        <!-- Reading Time -->
+                        <div class="mt-8 p-4 bg-surface-alt rounded-xl">
+                            <div class="flex items-center gap-2 text-text-muted text-sm">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <span>~8 min read</span>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Essay Content -->
+                <div class="max-w-2xl">
+                    <!-- Page Header -->
+                    <header class="mb-16 hero-animate">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-alt border border-border text-sm text-text-secondary mb-6">
+                            <span class="w-1.5 h-1.5 rounded-full bg-accent pulse-dot"></span>
+                            The Full Story
+                        </div>
+                        <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">My Journey with Language</h1>
+                        <p class="text-text-secondary text-lg">From struggling with words to finding new ways to communicate</p>
+                        
+                        <!-- Mobile reading time -->
+                        <div class="mt-6 lg:hidden flex items-center gap-2 text-text-muted text-sm">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span>~8 min read</span>
+                        </div>
+                    </header>
+
+                    <!-- Section 1 -->
+                    <section id="section-1" class="mb-16 section-hidden" data-reveal>
+                        <div class="card p-8 relative">
+                            <div class="timeline-connector"></div>
+                            <div class="flex items-center gap-3 mb-6">
+                                <span class="number-badge">1</span>
+                                <h2 class="text-xl font-semibold">Early School & Dyslexia</h2>
+                            </div>
+                            
+                            <div class="prose prose-gray max-w-none">
+                                <p class="text-text-secondary leading-relaxed mb-4">
+                                    Language has always been something I had to navigate differently because of my dyslexia. In school, reading out loud or writing even a short paragraph felt like getting put under a microscope. I remember following along in textbooks and losing my place every few lines, or hesitating before writing a word because I wasn't sure if I'd reverse letters again.
+                                </p>
+                                <p class="text-text-secondary leading-relaxed mb-4">
+                                    Teachers weren't trying to embarrass me, but the way they corrected me, circling mistakes in bright red or telling me to "slow down and focus" made it feel like something was wrong with the way I learned. It never matched the effort I was actually putting in. The message was subtle but consistent. Language was something other people were naturally good at, and something I had to struggle through.
+                                </p>
+                                
+                                <!-- Interactive Jumble Text -->
+                                <div class="bg-surface-alt rounded-xl p-4 my-6">
+                                    <p class="text-text-secondary leading-relaxed mb-2">
+                                        Sometimes, reading felt like the words were <span class="jumble-text" id="jumbleDemo" data-original="rearranging themselves on the page">rearranging themselves on the page</span> right as I tried to understand them.
+                                    </p>
+                                    <p class="text-text-muted text-xs italic flex items-center gap-1">
+                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                        </svg>
+                                        Hover over the highlighted text to experience how reading sometimes felt for me.
+                                    </p>
+                                </div>
+                                
+                                <p class="text-text-secondary leading-relaxed">
+                                    For a long time, I thought this meant I wasn't "a language person." That's the phrase people like to use, some students are "math people," some are "science people," and so on. I didn't fit those boxes cleanly either, but I definitely learned early that reading and writing weren't areas where anyone expected me to shine.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 2 -->
+                    <section id="section-2" class="mb-16 section-hidden" data-reveal>
+                        <div class="card p-8 relative">
+                            <div class="timeline-connector"></div>
+                            <div class="flex items-center gap-3 mb-6">
+                                <span class="number-badge">2</span>
+                                <h2 class="text-xl font-semibold">Discovering Technology & Coding</h2>
+                            </div>
+                            
+                            <div class="prose prose-gray max-w-none">
+                                <p class="text-text-secondary leading-relaxed mb-4">
+                                    Things changed when I got into technology. Coding didn't erase dyslexia, there were still typos and moments where I mixed up characters, but the environment felt completely different. Code has structure, logic, and predictable rules. If I made an error, it wasn't personal, it was fixable. The process of trial and error didn't make me feel judged.
+                                </p>
+                                
+                                <!-- Key insight callout -->
+                                <div class="pull-quote my-6">
+                                    Tech became the first "language" where my brain felt aligned with the system instead of working against it.
+                                </div>
+                                
+                                <p class="text-text-secondary leading-relaxed mb-4">
+                                    I could think in patterns, build things step by step, and express ideas in ways that didn't rely on perfect spelling or fast reading speed. It genuinely felt like discovering a way of communicating that finally made sense.
+                                </p>
+                                <p class="text-text-secondary leading-relaxed">
+                                    As I got deeper into tech, I started building projects, apps, and eventually the products that formed the basis of my startup. What surprised me was how much language was still a part of everything, writing pitches, explaining technical decisions, communicating with users, but now it didn't feel like I was pretending. I had more confidence, not because my dyslexia went away, but because tech gave me a different entry point into communication. The logic of coding helped me understand that clarity matters more than perfection.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 3 -->
+                    <section id="section-3" class="mb-16 section-hidden" data-reveal>
+                        <div class="card p-8 relative">
+                            <div class="timeline-connector"></div>
+                            <div class="flex items-center gap-3 mb-6">
+                                <span class="number-badge">3</span>
+                                <h2 class="text-xl font-semibold">Building Startups & Gaining Confidence</h2>
+                            </div>
+                            
+                            <div class="prose prose-gray max-w-none">
+                                <p class="text-text-secondary leading-relaxed mb-4">
+                                    The first real moment when technology felt like a second language was when I built an app for my high school, with my best friend in ninth grade. It was a simple tool, announcements, schedules, small features students had asked for but it was the first time something I made lived in other people's hands. Debugging it taught me more about communication than any English assignment ever had. A missing line of code didn't mean I wasn't smart, it just meant I needed to try again.
+                                </p>
+                                <p class="text-text-secondary leading-relaxed mb-4">
+                                    That early confidence carried into the larger projects I built later, especially My first startup SecureSpeakAI. Explaining our deepfake detection idea to early users and investors forced me to express complex ideas clearly, not perfectly. The surprising part was how well people understood me. They cared about the logic, the vision, the honesty of the explanation, not whether I swapped two letters in a sentence. For the first time, language felt like something I could use rather than something I had to defend myself against.
+                                </p>
+                                
+                                <!-- Project highlight -->
+                                <div class="grid sm:grid-cols-3 gap-3 my-6">
+                                    <div class="bg-surface-alt rounded-xl p-4 text-center">
+                                        <span class="text-2xl mb-2 block">📱</span>
+                                        <span class="text-xs text-text-muted">High School App</span>
+                                    </div>
+                                    <a href="https://securespeakai.com" target="_blank" class="bg-surface-alt rounded-xl p-4 text-center hover:bg-surface transition-colors group">
+                                        <span class="text-2xl mb-2 block">🔊</span>
+                                        <span class="text-xs text-text-muted group-hover:text-accent transition-colors">SecureSpeakAI</span>
+                                    </a>
+                                    <a href="https://auriassist.com" target="_blank" class="bg-surface-alt rounded-xl p-4 text-center hover:bg-surface transition-colors group">
+                                        <span class="text-2xl mb-2 block">✨</span>
+                                        <span class="text-xs text-text-muted group-hover:text-accent transition-colors">Auri</span>
+                                    </a>
+                                </div>
+                                
+                                <p class="text-text-secondary leading-relaxed">
+                                    By the time I started working on SecureSpeakAI, the shift in how I communicated was impossible to ignore. I went from quietly double checking every sentence to sitting across from professionals and explaining how our AI model detects AI generated speech in real time. Investors asked hard technical questions, and instead of freezing, I found myself breaking things down step by step, the same way I break down code. Even when I stumbled on a word, the clarity of the logic carried me through. That confidence followed me into Auri, the new project I'm building now. Auri requires constant communication, interviews with executive assistants, feedback sessions, pitching the idea, even walking through demos of the product. These conversations became proof that communication isn't about flawless grammar, it's about connection. Technology didn't replace my voice, it amplified it by giving me a framework where my way of thinking finally matched the demands of the work.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 4 -->
+                    <section id="section-4" class="mb-16 section-hidden" data-reveal>
+                        <div class="card p-8 relative">
+                            <div class="timeline-connector"></div>
+                            <div class="flex items-center gap-3 mb-6">
+                                <span class="number-badge">4</span>
+                                <h2 class="text-xl font-semibold">Rethinking Language</h2>
+                            </div>
+                            
+                            <div class="prose prose-gray max-w-none">
+                                <p class="text-text-secondary leading-relaxed mb-4">
+                                    When I read Amy Tan's "Mother Tongue," the way she describes people judging her mother's intelligence based on her English immediately connected with me. Dyslexia isn't an accent or a dialect, but the reaction is similar. People see mistakes or slow reading and jump to assumptions about how smart you are. Tan writes about how her mother's English shaped how others treated her, and that helped me understand the deeper issue. Society reads a person's mind through their language, even when language doesn't tell the whole story.
+                                </p>
+                                <p class="text-text-secondary leading-relaxed mb-4">
+                                    Reading Anzaldúa helped me make sense of how I had felt my whole life. When she talks about being told to "tame" her language, fit it into one standard form, it reminded me of all the times teachers pushed me to write in a way that didn't match how I thought. My "wild tongue" wasn't about switching between languages like hers, but about having a brain that processed language differently. For years, I tried to make my writing match the structure teachers wanted, even when it took ten times more effort than it should have. Technology gave me the freedom to stop forcing that. It made me realize there wasn't anything wrong with my thought process, just the systems measuring it.
+                                </p>
+                                
+                                <!-- Carr contrast callout -->
+                                <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 my-6">
+                                    <div class="flex items-start gap-3">
+                                        <span class="text-amber-600">⚡</span>
+                                        <div>
+                                            <p class="text-amber-900 text-sm font-medium mb-1">A Different View</p>
+                                            <p class="text-amber-800 text-sm">Nicholas Carr argues technology reshapes our minds for the worse—but my experience says otherwise.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <p class="text-text-secondary leading-relaxed">
+                                    Nicholas Carr argues that technology is reshaping our minds for the worse, warning that "extremely short exposures to a relatively simple computer program could induce powerful delusional thinking in quite normal people." I've had moments where constant notifications split my attention too. But Carr's argument doesn't match my experience at all. Technology didn't scatter my thinking, it organized it. Coding gave me a structure that finally aligned with how my brain processes information. Instead of pulling me away from deep thought, it pushed me toward it by demanding precision, patience, and problem solving. Where traditional reading sometimes made me feel slow or inadequate, technology opened a space where I could think clearly and build things that mattered.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 5 -->
+                    <section id="section-5" class="mb-16 section-hidden" data-reveal>
+                        <div class="card card-accent-top p-8">
+                            <div class="flex items-center gap-3 mb-6">
+                                <span class="number-badge">5</span>
+                                <h2 class="text-xl font-semibold">Finding My Voice</h2>
+                            </div>
+                            
+                            <div class="prose prose-gray max-w-none">
+                                <p class="text-text-secondary leading-relaxed mb-4">
+                                    As I got more comfortable communicating, I ended up speaking more, in group projects, in presentations, in meetings. There were moments where I'd slip up, mixing up words or reading something wrong, but I stopped treating those mistakes as something that defined me. Audre Lorde's claim that "your silence will not protect you" started to make sense. Staying quiet to avoid mistakes only limits your opportunities. I saw this clearly while working on my startup. If I didn't speak up in meetings or explain our product clearly, no one else would do it for me. I had to communicate, imperfect or not, because the cost of staying silent was higher than the cost of messing up.
+                                </p>
+                                <p class="text-text-secondary leading-relaxed mb-4">
+                                    The more I learned about language through our readings, the more I realized how many people go through something similar for different reasons. Tan writes about how non-standard English gets judged. Anzaldúa writes about how mixed languages get policed. Lorde writes about how silence is used to control people. All of these connect back to the same thing. Language is tied to power, and people who don't match the "standard" often have to fight harder to be heard. Dyslexia put me in that position early, even if in a different way.
+                                </p>
+                                <p class="text-text-secondary leading-relaxed mb-4">
+                                    Now, language feels less like a wall and more like a tool. I still double check emails and reread paragraphs more than most people. But I don't see that as something to hide anymore. I understand now that language isn't about perfection, it's about communication, meaning, and connection. Coding, English, Spanish, whatever, these are all systems we use to express ideas. Some people master grammar, some master logic, some move between multiple languages. None of these ways is "wrong." They're just different.
+                                </p>
+                                
+                                <!-- Final quote highlight -->
+                                <div class="pull-quote my-6 text-lg">
+                                    Technology didn't replace language for me, it expanded it. It gave me another way to express myself and helped me understand that my brain wasn't broken—it just spoke a different dialect of thought.
+                                </div>
+                                
+                                <p class="text-text-secondary leading-relaxed">
+                                    Dyslexia is still part of my experience, but now it's just one part, not the defining one. And that shift seeing language as something flexible instead of something that measures you is probably the biggest change in how I understand myself.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Navigation -->
+                    <div class="flex justify-center gap-3 mt-16 section-hidden" data-reveal>
+                        <a href="projects.html" class="btn-primary px-6 py-3 rounded-full font-medium text-sm inline-flex items-center gap-2 group">
+                            See Projects
+                            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </a>
+                        <a href="readings.html" class="btn-secondary px-6 py-3 rounded-full font-medium text-sm">
+                            Readings
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+        </svg>
+    </button>
+
+    <!-- Footer -->
+    <footer class="border-t border-border">
+        <div class="max-w-3xl mx-auto px-6 py-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-accent to-accent-light flex items-center justify-center text-white font-semibold text-xs">
+                        NS
+                    </div>
+                    <p class="text-text-muted text-sm">Essay on language, dyslexia, and technology</p>
+                </div>
+                <div class="flex items-center gap-6">
+                    <a href="index.html" class="text-text-muted hover:text-text-secondary text-sm transition-colors">Home</a>
+                    <a href="projects.html" class="text-text-muted hover:text-text-secondary text-sm transition-colors">Projects</a>
+                    <a href="readings.html" class="text-text-muted hover:text-text-secondary text-sm transition-colors">Readings</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn?.addEventListener('click', () => mobileMenu.classList.add('open'));
+        closeMenuBtn?.addEventListener('click', () => mobileMenu.classList.remove('open'));
+
+        // Reading Progress Bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Navbar scroll effect
+        const navbar = document.querySelector('.nav-glass');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Back to top button
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Section reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.remove('section-hidden');
+                    entry.target.classList.add('section-revealed');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+
+        // Table of Contents active state
+        const tocLinks = document.querySelectorAll('.toc-link');
+        const sections = document.querySelectorAll('section[id]');
+
+        const tocObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    tocLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.dataset.section === entry.target.id) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, { threshold: 0.3, rootMargin: '-100px 0px -50% 0px' });
+
+        sections.forEach(section => tocObserver.observe(section));
+
+        // Letter Jumble Effect
+        const jumbleElement = document.getElementById('jumbleDemo');
+        let isJumbling = false;
+        let originalText = jumbleElement?.dataset.original;
+
+        function jumbleText(text) {
+            const chars = text.split('');
+            for (let i = 0; i < chars.length - 1; i++) {
+                if (Math.random() > 0.6 && chars[i] !== ' ' && chars[i + 1] !== ' ') {
+                    [chars[i], chars[i + 1]] = [chars[i + 1], chars[i]];
+                }
+            }
+            return chars.join('');
+        }
+
+        jumbleElement?.addEventListener('mouseenter', () => {
+            if (isJumbling) return;
+            isJumbling = true;
+            let iterations = 0;
+            const interval = setInterval(() => {
+                if (iterations < 8) {
+                    jumbleElement.textContent = jumbleText(originalText);
+                    iterations++;
+                } else {
+                    clearInterval(interval);
+                    jumbleElement.textContent = originalText;
+                    isJumbling = false;
+                }
+            }, 100);
+        });
+    </script>
+</body>
+</html>

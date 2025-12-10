@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finding a Language That Fits My Brain</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        'surface': '#FAFAF9',
+                        'surface-alt': '#F5F5F4',
+                        'text-primary': '#1a1a1a',
+                        'text-secondary': '#525252',
+                        'text-muted': '#a3a3a3',
+                        'accent': '#CF725C',
+                        'accent-light': '#E8A090',
+                        'border': 'rgba(0, 0, 0, 0.06)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-inter bg-surface text-text-primary min-h-screen animated-gradient page-transition">
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-50" id="navbar">
+        <div class="max-w-5xl mx-auto px-6 py-4">
+            <div class="nav-glass rounded-full px-6 py-3 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <a href="index.html" class="text-text-primary font-semibold text-lg tracking-tight hover:text-accent transition-colors">Neel Sharma</a>
+                    <div class="hidden md:flex items-center gap-8">
+                        <a href="index.html" class="nav-link nav-active text-sm font-medium">Home</a>
+                        <a href="journey.html" class="nav-link text-text-secondary hover:text-text-primary text-sm font-medium">Journey</a>
+                        <a href="projects.html" class="nav-link text-text-secondary hover:text-text-primary text-sm font-medium">Projects</a>
+                        <a href="readings.html" class="nav-link text-text-secondary hover:text-text-primary text-sm font-medium">Readings</a>
+                    </div>
+                    <!-- Mobile menu button -->
+                    <button class="md:hidden p-2 hover:bg-surface-alt rounded-lg transition-colors" id="mobileMenuBtn">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="nav-links md:hidden" id="mobileMenu">
+        <button class="absolute top-6 right-6 p-2" id="closeMenuBtn">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <a href="index.html" class="text-text-primary font-semibold">Home</a>
+        <a href="journey.html" class="text-text-secondary hover:text-text-primary">Journey</a>
+        <a href="projects.html" class="text-text-secondary hover:text-text-primary">Projects</a>
+        <a href="readings.html" class="text-text-secondary hover:text-text-primary">Readings</a>
+    </div>
+
+    <!-- Hero Section -->
+    <main class="pt-32 px-6 pb-24">
+        <div class="max-w-3xl mx-auto">
+            <!-- Hero Content -->
+            <div class="text-center mb-20">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-alt border border-border text-sm text-text-secondary mb-8 hero-animate">
+                    <span class="w-1.5 h-1.5 rounded-full bg-accent pulse-dot"></span>
+                    A Personal Essay
+                </div>
+                
+                <h1 class="text-5xl md:text-6xl font-bold tracking-tight mb-6 leading-[1.1] hero-animate-delay-1">
+                    Finding a Language<br>
+                    <span class="gradient-text">That Fits My Brain</span>
+                </h1>
+                
+                <p class="text-lg text-text-secondary max-w-xl mx-auto mb-10 leading-relaxed hero-animate-delay-2">
+                    How dyslexia shaped my relationship with language, how technology gave me a new way to communicate, and how building startups helped me find my voice.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-3 justify-center hero-animate-delay-3">
+                    <a href="journey.html" class="btn-primary px-6 py-3 rounded-full font-medium text-sm inline-flex items-center justify-center gap-2 group">
+                        Read the Journey
+                        <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                    <a href="projects.html" class="btn-secondary px-6 py-3 rounded-full font-medium text-sm">
+                        See the Projects
+                    </a>
+                </div>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="grid grid-cols-3 gap-4 mb-16 hero-animate-delay-4">
+                <div class="text-center p-4">
+                    <div class="text-3xl font-bold text-text-primary mb-1" data-count="3">3</div>
+                    <div class="text-sm text-text-muted">Startups Built</div>
+                </div>
+                <div class="text-center p-4 border-x border-border">
+                    <div class="text-3xl font-bold text-text-primary mb-1" data-count="4">4</div>
+                    <div class="text-sm text-text-muted">Authors Explored</div>
+                </div>
+                <div class="text-center p-4">
+                    <div class="text-3xl font-bold text-text-primary mb-1" data-count="5">5</div>
+                    <div class="text-sm text-text-muted">Essay Sections</div>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="divider mb-16"></div>
+
+            <!-- Three Themes -->
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="group section-hidden" data-reveal>
+                    <div class="card card-hover p-6 h-full animated-border">
+                        <div class="w-10 h-10 rounded-xl bg-surface-alt flex items-center justify-center mb-4 group-hover:bg-accent/10 transition-colors">
+                            <i data-lucide="book-open" class="w-5 h-5 text-text-secondary group-hover:text-accent transition-colors"></i>
+                        </div>
+                        <h3 class="font-semibold mb-2">Dyslexia & School</h3>
+                        <p class="text-text-secondary text-sm leading-relaxed">
+                            Navigating a world where reading and writing felt like being put under a microscope.
+                        </p>
+                        <a href="journey.html#section-1" class="inline-flex items-center gap-1 text-accent text-sm font-medium mt-4 link-underline">
+                            Read more
+                        </a>
+                    </div>
+                </div>
+
+                <div class="group section-hidden stagger-1" data-reveal>
+                    <div class="card card-hover p-6 h-full animated-border">
+                        <div class="w-10 h-10 rounded-xl bg-surface-alt flex items-center justify-center mb-4 group-hover:bg-accent/10 transition-colors">
+                            <i data-lucide="code" class="w-5 h-5 text-text-secondary group-hover:text-accent transition-colors"></i>
+                        </div>
+                        <h3 class="font-semibold mb-2">Coding as Language</h3>
+                        <p class="text-text-secondary text-sm leading-relaxed">
+                            Discovering that technology aligned with how my brain works, not against it.
+                        </p>
+                        <a href="journey.html#section-2" class="inline-flex items-center gap-1 text-accent text-sm font-medium mt-4 link-underline">
+                            Read more
+                        </a>
+                    </div>
+                </div>
+
+                <div class="group section-hidden stagger-2" data-reveal>
+                    <div class="card card-hover p-6 h-full animated-border">
+                        <div class="w-10 h-10 rounded-xl bg-surface-alt flex items-center justify-center mb-4 group-hover:bg-accent/10 transition-colors">
+                            <i data-lucide="rocket" class="w-5 h-5 text-text-secondary group-hover:text-accent transition-colors"></i>
+                        </div>
+                        <h3 class="font-semibold mb-2">Startups & Voice</h3>
+                        <p class="text-text-secondary text-sm leading-relaxed">
+                            Finding confidence in clarity over perfection through building products.
+                        </p>
+                        <a href="journey.html#section-3" class="inline-flex items-center gap-1 text-accent text-sm font-medium mt-4 link-underline">
+                            Read more
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Context Section -->
+            <div class="mt-16 section-hidden" data-reveal>
+                <div class="card p-8">
+                    <div class="flex gap-4">
+                        <div class="w-0.5 bg-gradient-to-b from-accent to-accent-light rounded-full flex-shrink-0"></div>
+                        <div>
+                            <h2 class="font-semibold mb-3">About This Essay</h2>
+                            <p class="text-text-secondary leading-relaxed text-sm mb-4">
+                                This project explores how technology became more than a tool—it became a language. Drawing connections to four influential authors, I examine how different people navigate systems that weren't built for them.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="tag px-3 py-1 rounded-full text-xs badge-bounce">Amy Tan</span>
+                                <span class="tag px-3 py-1 rounded-full text-xs badge-bounce">Gloria Anzaldúa</span>
+                                <span class="tag px-3 py-1 rounded-full text-xs badge-bounce">Audre Lorde</span>
+                                <span class="tag px-3 py-1 rounded-full text-xs badge-bounce">Nicholas Carr</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="mt-16 text-center section-hidden" data-reveal>
+                <p class="text-text-muted text-sm mb-4">Ready to dive in?</p>
+                <a href="journey.html" class="btn-primary px-8 py-4 rounded-full font-medium text-sm inline-flex items-center gap-2 group">
+                    Start Reading
+                    <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i data-lucide="chevron-up" class="w-5 h-5"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="border-t border-border">
+        <div class="max-w-3xl mx-auto px-6 py-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-accent to-accent-light flex items-center justify-center text-white font-semibold text-xs">
+                        NS
+                    </div>
+                    <p class="text-text-muted text-sm">Essay on language, dyslexia, and technology</p>
+                </div>
+                <div class="flex items-center gap-6">
+                    <a href="journey.html" class="text-text-muted hover:text-text-secondary text-sm transition-colors">Journey</a>
+                    <a href="projects.html" class="text-text-muted hover:text-text-secondary text-sm transition-colors">Projects</a>
+                    <a href="readings.html" class="text-text-muted hover:text-text-secondary text-sm transition-colors">Readings</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Mobile menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn?.addEventListener('click', () => mobileMenu.classList.add('open'));
+        closeMenuBtn?.addEventListener('click', () => mobileMenu.classList.remove('open'));
+
+        // Navbar scroll effect
+        const navbar = document.querySelector('.nav-glass');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Back to top button
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Section reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.remove('section-hidden');
+                    entry.target.classList.add('section-revealed');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+
+        // Count up animation for stats
+        const countElements = document.querySelectorAll('[data-count]');
+        const countObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.dataset.count);
+                    let current = 0;
+                    const increment = target / 20;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            entry.target.textContent = target;
+                            clearInterval(timer);
+                        } else {
+                            entry.target.textContent = Math.floor(current);
+                        }
+                    }, 50);
+                    countObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        countElements.forEach(el => countObserver.observe(el));
+    </script>
+</body>
+</html>

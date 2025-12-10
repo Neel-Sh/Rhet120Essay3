@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Readings | Language, Dyslexia & Technology</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        'surface': '#FAFAF9',
+                        'surface-alt': '#F5F5F4',
+                        'text-primary': '#1a1a1a',
+                        'text-secondary': '#525252',
+                        'text-muted': '#a3a3a3',
+                        'accent': '#CF725C',
+                        'accent-light': '#E8A090',
+                        'border': 'rgba(0, 0, 0, 0.06)',
+                        'amber': '#D97706',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-inter bg-surface text-text-primary min-h-screen page-transition">
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-50">
+        <div class="max-w-5xl mx-auto px-6 py-4">
+            <div class="nav-glass rounded-full px-6 py-3 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <a href="index.html" class="text-text-primary font-semibold text-lg tracking-tight hover:text-accent transition-colors">Neel Sharma</a>
+                    <div class="hidden md:flex items-center gap-8">
+                        <a href="index.html" class="nav-link text-text-secondary hover:text-text-primary text-sm font-medium">Home</a>
+                        <a href="journey.html" class="nav-link text-text-secondary hover:text-text-primary text-sm font-medium">Journey</a>
+                        <a href="projects.html" class="nav-link text-text-secondary hover:text-text-primary text-sm font-medium">Projects</a>
+                        <a href="readings.html" class="nav-link nav-active text-sm font-medium">Readings</a>
+                    </div>
+                    <button class="md:hidden p-2 hover:bg-surface-alt rounded-lg transition-colors" id="mobileMenuBtn">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="nav-links md:hidden" id="mobileMenu">
+        <button class="absolute top-6 right-6 p-2" id="closeMenuBtn">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+        </button>
+        <a href="index.html" class="text-text-secondary hover:text-text-primary">Home</a>
+        <a href="journey.html" class="text-text-secondary hover:text-text-primary">Journey</a>
+        <a href="projects.html" class="text-text-secondary hover:text-text-primary">Projects</a>
+        <a href="readings.html" class="text-text-primary font-semibold">Readings</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="pt-32 px-6 pb-24">
+        <div class="max-w-5xl mx-auto">
+            <!-- Page Header -->
+            <header class="text-center mb-12 hero-animate">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-alt border border-border text-sm text-text-secondary mb-6">
+                    <span class="w-1.5 h-1.5 rounded-full bg-accent pulse-dot"></span>
+                    Connecting Ideas
+                </div>
+                <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">Readings & Reflections</h1>
+                <p class="text-text-secondary text-lg max-w-xl mx-auto">
+                    How Tan, Anzaldúa, Lorde, and Carr shaped my understanding of language
+                </p>
+            </header>
+
+            <!-- Author Cards Overview -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12 section-hidden" data-reveal>
+                <button class="author-btn card card-hover p-4 text-center group" data-author="tan">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-100 to-pink-50 mx-auto mb-3 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <span class="text-xs font-medium text-text-secondary tracking-wide">AT</span>
+                    </div>
+                    <span class="text-sm font-medium">Amy Tan</span>
+                    <span class="block text-xs text-text-muted mt-0.5">Mother Tongue</span>
+                </button>
+                <button class="author-btn card card-hover p-4 text-center group" data-author="anzaldua">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-100 to-blue-50 mx-auto mb-3 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <span class="text-xs font-medium text-text-secondary tracking-wide">GA</span>
+                    </div>
+                    <span class="text-sm font-medium">Gloria Anzaldúa</span>
+                    <span class="block text-xs text-text-muted mt-0.5">Wild Tongue</span>
+                </button>
+                <button class="author-btn card card-hover p-4 text-center group" data-author="lorde">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-red-100 to-red-50 mx-auto mb-3 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <span class="text-xs font-medium text-text-secondary tracking-wide">AL</span>
+                    </div>
+                    <span class="text-sm font-medium">Audre Lorde</span>
+                    <span class="block text-xs text-text-muted mt-0.5">Silence</span>
+                </button>
+                <button class="author-btn card card-hover p-4 text-center group" data-author="carr">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-green-100 to-green-50 mx-auto mb-3 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <span class="text-xs font-medium text-text-secondary tracking-wide">NC</span>
+                    </div>
+                    <span class="text-sm font-medium">Nicholas Carr</span>
+                    <span class="block text-xs text-amber mt-0.5">Counterpoint</span>
+                </button>
+            </div>
+
+            <!-- Two Column Layout -->
+            <div class="grid lg:grid-cols-[1fr_300px] gap-8">
+                <!-- Main Commentary -->
+                <div class="space-y-8">
+                    <!-- Amy Tan -->
+                    <section id="tan-commentary" class="card p-6 md:p-8 section-hidden transition-all duration-300" data-reveal>
+                        <div class="flex items-start gap-4 mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-100 to-pink-50 flex items-center justify-center flex-shrink-0">
+                                <span class="text-xs font-medium text-text-secondary tracking-wide">AT</span>
+                            </div>
+                            <div>
+                                <h2 class="text-lg font-semibold">Amy Tan</h2>
+                                <span class="text-text-muted text-sm">"Mother Tongue"</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Featured Quote -->
+                        <div class="pull-quote mb-6">
+                            "I spend a great deal of my time thinking about the power of language—the way it can evoke an emotion, a visual image, a complex idea, or a simple truth."
+                        </div>
+                        
+                        <div class="prose prose-gray max-w-none">
+                            <p class="text-text-secondary leading-relaxed text-sm mb-4">
+                                When I read Amy Tan's "Mother Tongue," the way she describes people judging her mother's intelligence based on her English immediately connected with me. Dyslexia isn't an accent or a dialect, but the reaction is similar. People see mistakes or slow reading and jump to assumptions about how smart you are.
+                            </p>
+                            <p class="text-text-secondary leading-relaxed text-sm">
+                                Tan writes about how her mother's English shaped how others treated her, and that helped me understand the deeper issue. Society reads a person's mind through their language, even when language doesn't tell the whole story. Her essay gave me language to describe something I'd felt but couldn't articulate—the disconnect between how you think and how others perceive you.
+                            </p>
+                        </div>
+                        
+                        <!-- Key Takeaway -->
+                        <div class="mt-6 p-4 bg-surface-alt rounded-xl">
+                            <div class="flex items-center gap-2 text-sm">
+                                <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                                </svg>
+                                <span class="font-medium">Key Connection:</span>
+                            </div>
+                            <p class="text-text-secondary text-sm mt-2">Language shapes perception—and perception often diverges from reality.</p>
+                        </div>
+                    </section>
+
+                    <!-- Anzaldúa -->
+                    <section id="anzaldua-commentary" class="card p-6 md:p-8 section-hidden transition-all duration-300" data-reveal>
+                        <div class="flex items-start gap-4 mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center flex-shrink-0">
+                                <span class="text-xs font-medium text-text-secondary tracking-wide">GA</span>
+                            </div>
+                            <div>
+                                <h2 class="text-lg font-semibold">Gloria Anzaldúa</h2>
+                                <span class="text-text-muted text-sm">"How to Tame a Wild Tongue"</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Featured Quote -->
+                        <div class="pull-quote mb-6">
+                            "Wild tongues can't be tamed, they can only be cut out."
+                        </div>
+                        
+                        <div class="prose prose-gray max-w-none">
+                            <p class="text-text-secondary leading-relaxed text-sm mb-4">
+                                Reading Anzaldúa helped me make sense of how I had felt my whole life. When she talks about being told to "tame" her language, fit it into one standard form, it reminded me of all the times teachers pushed me to write in a way that didn't match how I thought.
+                            </p>
+                            <p class="text-text-secondary leading-relaxed text-sm">
+                                My "wild tongue" wasn't about switching between languages like hers, but about having a brain that processed language differently. For years, I tried to make my writing match the structure teachers wanted, even when it took ten times more effort than it should have. Technology gave me the freedom to stop forcing that. It made me realize there wasn't anything wrong with my thought process, just the systems measuring it.
+                            </p>
+                        </div>
+                        
+                        <!-- Key Takeaway -->
+                        <div class="mt-6 p-4 bg-surface-alt rounded-xl">
+                            <div class="flex items-center gap-2 text-sm">
+                                <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                                </svg>
+                                <span class="font-medium">Key Connection:</span>
+                            </div>
+                            <p class="text-text-secondary text-sm mt-2">The problem isn't the tongue—it's the system trying to tame it.</p>
+                        </div>
+                    </section>
+
+                    <!-- Lorde -->
+                    <section id="lorde-commentary" class="card p-6 md:p-8 section-hidden transition-all duration-300" data-reveal>
+                        <div class="flex items-start gap-4 mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-100 to-red-50 flex items-center justify-center flex-shrink-0">
+                                <span class="text-xs font-medium text-text-secondary tracking-wide">AL</span>
+                            </div>
+                            <div>
+                                <h2 class="text-lg font-semibold">Audre Lorde</h2>
+                                <span class="text-text-muted text-sm">"The Transformation of Silence into Language and Action"</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Featured Quote -->
+                        <div class="pull-quote mb-6">
+                            "Your silence will not protect you."
+                        </div>
+                        
+                        <div class="prose prose-gray max-w-none">
+                            <p class="text-text-secondary leading-relaxed text-sm mb-4">
+                                Audre Lorde's claim that "your silence will not protect you" started to make sense as I got more comfortable communicating. There were moments where I'd slip up, mixing up words or reading something wrong, but I stopped treating those mistakes as something that defined me.
+                            </p>
+                            <p class="text-text-secondary leading-relaxed text-sm">
+                                Staying quiet to avoid mistakes only limits your opportunities. I saw this clearly while working on my startup. If I didn't speak up in meetings or explain our product clearly, no one else would do it for me. I had to communicate, imperfect or not, because the cost of staying silent was higher than the cost of messing up. Lorde helped me see that speaking up—even imperfectly—is an act of claiming your place.
+                            </p>
+                        </div>
+                        
+                        <!-- Key Takeaway -->
+                        <div class="mt-6 p-4 bg-surface-alt rounded-xl">
+                            <div class="flex items-center gap-2 text-sm">
+                                <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                                </svg>
+                                <span class="font-medium">Key Connection:</span>
+                            </div>
+                            <p class="text-text-secondary text-sm mt-2">The cost of staying silent is higher than the cost of being imperfect.</p>
+                        </div>
+                    </section>
+
+                    <!-- Carr (Contrasting) -->
+                    <section id="carr-commentary" class="card carr-accent p-6 md:p-8 section-hidden transition-all duration-300" data-reveal>
+                        <div class="flex items-start gap-4 mb-6">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-green-100 to-green-50 flex items-center justify-center flex-shrink-0">
+                                <span class="text-xs font-medium text-text-secondary tracking-wide">NC</span>
+                            </div>
+                            <div>
+                                <h2 class="text-lg font-semibold">Nicholas Carr</h2>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-text-muted text-sm">"Is Google Making Us Stupid?"</span>
+                                    <span class="px-2 py-0.5 bg-amber/10 text-amber text-xs rounded font-medium">Counterpoint</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Featured Quote -->
+                        <div class="border-l-2 border-amber/50 pl-4 py-2 italic text-text-secondary mb-6">
+                            "Extremely short exposures to a relatively simple computer program could induce powerful delusional thinking in quite normal people."
+                        </div>
+                        
+                        <div class="prose prose-gray max-w-none">
+                            <p class="text-text-secondary leading-relaxed text-sm mb-4">
+                                Nicholas Carr argues that technology is reshaping our minds for the worse. I've had moments where constant notifications split my attention too. But Carr's argument doesn't match my experience at all.
+                            </p>
+                            <p class="text-text-secondary leading-relaxed text-sm mb-4">
+                                Technology didn't scatter my thinking, it organized it. Coding gave me a structure that finally aligned with how my brain processes information. Instead of pulling me away from deep thought, it pushed me toward it by demanding precision, patience, and problem solving.
+                            </p>
+                            <p class="text-text-secondary leading-relaxed text-sm">
+                                Where traditional reading sometimes made me feel slow or inadequate, technology opened a space where I could think clearly and build things that mattered. Carr sees technology as limiting, but for me it expands what I'm able to understand and express.
+                            </p>
+                        </div>
+                        
+                        <!-- Different Perspective Callout -->
+                        <div class="mt-6 p-4 bg-amber/5 border border-amber/20 rounded-xl">
+                            <div class="flex items-center gap-2 text-sm">
+                                <svg class="w-4 h-4 text-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                                </svg>
+                                <span class="font-medium text-amber">My Response:</span>
+                            </div>
+                            <p class="text-amber/80 text-sm mt-2">Technology didn't fragment my mind—it gave me a framework that finally matched how I think.</p>
+                        </div>
+                    </section>
+
+                    <!-- Synthesis -->
+                    <section class="card card-accent-top p-6 md:p-8 section-hidden" data-reveal>
+                        <h2 class="text-xl font-semibold mb-4">Bringing It Together</h2>
+                        
+                        <div class="prose prose-gray max-w-none">
+                            <p class="text-text-secondary leading-relaxed text-sm mb-4">
+                                The more I learned about language through these readings, the more I realized how many people go through something similar for different reasons. Tan writes about how non-standard English gets judged. Anzaldúa writes about how mixed languages get policed. Lorde writes about how silence is used to control people.
+                            </p>
+                            <p class="text-text-secondary leading-relaxed text-sm">
+                                All of these connect back to the same thing: language is tied to power, and people who don't match the "standard" often have to fight harder to be heard. Dyslexia put me in that position early, even if in a different way. Understanding these perspectives helped me see my own experience as part of a larger conversation about identity, expression, and who gets to define what "correct" communication looks like.
+                            </p>
+                        </div>
+                        
+                        <!-- Visual Connection -->
+                        <div class="mt-6 flex items-center justify-center gap-2 flex-wrap">
+                            <span class="px-3 py-1 bg-pink-50 text-pink-700 rounded-full text-xs">Perception</span>
+                            <svg class="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                            </svg>
+                            <span class="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-xs">Standards</span>
+                            <svg class="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                            </svg>
+                            <span class="px-3 py-1 bg-red-50 text-red-700 rounded-full text-xs">Voice</span>
+                            <svg class="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                            </svg>
+                            <span class="px-3 py-1 bg-accent/10 text-accent rounded-full text-xs font-medium">Connection</span>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Sidebar -->
+                <aside class="space-y-6 lg:sticky lg:top-28 lg:h-fit">
+                    <!-- Quick Nav -->
+                    <div class="card p-4 section-hidden" data-reveal>
+                        <h3 class="text-xs font-semibold text-text-muted uppercase tracking-wider mb-3">Quick Jump</h3>
+                        <nav class="space-y-1">
+                            <a href="#tan-commentary" class="toc-link block">Amy Tan</a>
+                            <a href="#anzaldua-commentary" class="toc-link block">Gloria Anzaldúa</a>
+                            <a href="#lorde-commentary" class="toc-link block">Audre Lorde</a>
+                            <a href="#carr-commentary" class="toc-link block">Nicholas Carr</a>
+                        </nav>
+                    </div>
+                    
+                    <!-- Common Threads -->
+                    <div class="card p-4 section-hidden stagger-1" data-reveal>
+                        <h3 class="text-xs font-semibold text-text-muted uppercase tracking-wider mb-3">Common Threads</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-accent mt-2 flex-shrink-0"></span>
+                                <span class="text-sm text-text-secondary">Language shapes how we're perceived</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-accent mt-2 flex-shrink-0"></span>
+                                <span class="text-sm text-text-secondary">Standards are often arbitrary</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-accent mt-2 flex-shrink-0"></span>
+                                <span class="text-sm text-text-secondary">Speaking up has value</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-accent mt-2 flex-shrink-0"></span>
+                                <span class="text-sm text-text-secondary">Different ≠ Wrong</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Carr Note -->
+                    <div class="p-4 rounded-xl bg-amber/5 border border-amber/15 section-hidden stagger-2" data-reveal>
+                        <div class="flex items-start gap-2">
+                            <svg class="w-4 h-4 text-amber mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <p class="text-amber/80 text-xs leading-relaxed">
+                                <strong>Note:</strong> Carr's perspective is included as a counterpoint. My essay pushes back against his skeptical view of technology.
+                            </p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Navigation -->
+            <div class="flex justify-center gap-3 mt-16 section-hidden" data-reveal>
+                <a href="projects.html" class="btn-secondary px-6 py-3 rounded-full font-medium text-sm inline-flex items-center gap-2 group">
+                    <svg class="w-4 h-4 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                    See Projects
+                </a>
+                <a href="journey.html" class="btn-primary px-6 py-3 rounded-full font-medium text-sm inline-flex items-center gap-2 group">
+                    Read Journey
+                    <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+        </svg>
+    </button>
+
+    <!-- Footer -->
+    <footer class="border-t border-border">
+        <div class="max-w-3xl mx-auto px-6 py-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-accent to-accent-light flex items-center justify-center text-white font-semibold text-xs">
+                        NS
+                    </div>
+                    <p class="text-text-muted text-sm">Essay on language, dyslexia, and technology</p>
+                </div>
+                <div class="flex items-center gap-6">
+                    <a href="index.html" class="text-text-muted hover:text-text-secondary text-sm transition-colors">Home</a>
+                    <a href="journey.html" class="text-text-muted hover:text-text-secondary text-sm transition-colors">Journey</a>
+                    <a href="projects.html" class="text-text-muted hover:text-text-secondary text-sm transition-colors">Projects</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn?.addEventListener('click', () => mobileMenu.classList.add('open'));
+        closeMenuBtn?.addEventListener('click', () => mobileMenu.classList.remove('open'));
+
+        // Navbar scroll effect
+        const navbar = document.querySelector('.nav-glass');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Back to top button
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Section reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.remove('section-hidden');
+                    entry.target.classList.add('section-revealed');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+
+        // Author button click to scroll
+        document.querySelectorAll('.author-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const author = btn.dataset.author;
+                const section = document.getElementById(`${author}-commentary`);
+                if (section) {
+                    section.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    
+                    // Highlight effect
+                    section.style.boxShadow = '0 0 0 2px rgba(207, 114, 92, 0.3)';
+                    setTimeout(() => {
+                        section.style.boxShadow = '';
+                    }, 2000);
+                }
+            });
+        });
+
+        // TOC active state
+        const tocLinks = document.querySelectorAll('.toc-link');
+        const sections = document.querySelectorAll('section[id]');
+
+        const tocObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    tocLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${entry.target.id}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, { threshold: 0.3, rootMargin: '-100px 0px -50% 0px' });
+
+        sections.forEach(section => tocObserver.observe(section));
+    </script>
+</body>
+</html>
